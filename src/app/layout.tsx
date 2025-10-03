@@ -1,6 +1,25 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import LeftNavItemButton, {
+  LeftNavItemButtonProps,
+} from "@/components/leftNav/left_nav_item.btn";
+import MoveMoneyButton from "@/components/upperNav/move_money.btn";
+import NotificationButton from "@/components/upperNav/notification.btn";
+import SearchField from "@/components/upperNav/searchField";
+import UserAvatarButton from "@/components/upperNav/user_avatar.btn";
+import {
+  CardSim,
+  CheckIcon,
+  ChevronDown,
+  Gift,
+  Hand,
+  HandCoins,
+  HomeIcon,
+  Settings,
+  StickyNote,
+  UserIcon,
+} from "lucide-react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +41,132 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const HomeLeftNavItem: Array<LeftNavItemButtonProps> = [
+    {
+      icon: <HomeIcon size={20} />,
+      title: "Home",
+      subItems: [
+        {
+          icon: <HandCoins size={20} />,
+          title: "Transaction",
+        },
+        {
+          icon: <HandCoins size={20} />,
+          title: "Transaction",
+        },
+      ],
+    },
+    {
+      icon: <HandCoins size={20} />,
+      title: "Transaction",
+      subItems: [
+        {
+          icon: <HandCoins size={20} />,
+          title: "Transaction",
+        },
+        {
+          icon: <HandCoins size={20} />,
+          title: "Transaction",
+        },
+      ],
+    },
+    {
+      icon: <HandCoins size={20} />,
+      title: "Transaction",
+    },
+    {
+      icon: <CardSim size={20} />,
+      title: "Payments",
+    },
+    {
+      icon: <CardSim size={20} />,
+      title: "Cards",
+    },
+    {
+      icon: <CardSim size={20} />,
+      title: "Card",
+    },
+  ];
+  const WorkflowNavItem: Array<LeftNavItemButtonProps> = [
+    {
+      icon: <CheckIcon size={20} />,
+      title: "Approvals",
+    },
+    {
+      icon: <StickyNote size={20} />,
+      title: "Expenses",
+    },
+    {
+      icon: <HandCoins size={20} />,
+      title: "Accounting",
+    },
+    {
+      icon: <UserIcon size={20} />,
+      title: "Users/Team",
+    },
+    {
+      icon: <Gift size={20} />,
+      title: "Rewards",
+    },
+    {
+      icon: <Settings size={20} />,
+      title: "Settings",
+    },
+    {
+      icon: <Hand size={20} />,
+      title: "Support",
+    },
+  ];
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex flex-row justify-between h-dvh">
+          <div className="w-[20%]">
+            <div className="text-xl border-r-1 border-b-1 h-20 flex items-center justify-between px-5">
+              <h2>BZG Logo</h2>
+              <ChevronDown />
+            </div>
+            <div className="h-full border-r-1">
+              <div className="p-5">
+                <p className="text-sm">Main Menu</p>
+                {HomeLeftNavItem.map((item, index) => (
+                  <LeftNavItemButton
+                    key={index}
+                    icon={item.icon}
+                    title={item.title}
+                    subItems={item.subItems}
+                  ></LeftNavItemButton>
+                ))}
+              </div>
+              <div className="p-5">
+                <p className="text-sm">Workflow</p>
+                {WorkflowNavItem.map((item, index) => (
+                  <LeftNavItemButton
+                    key={index}
+                    icon={item.icon}
+                    title={item.title}
+                    subItems={item.subItems}
+                  ></LeftNavItemButton>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="w-[80%]">
+            <div className="border-b-1 h-20 flex items-center">
+              <div className="ml-5 flex flex-row justify-between items-center w-full px-20">
+                <SearchField />
+                <div className="flex flex-row gap-5">
+                  <MoveMoneyButton />
+                  <NotificationButton />
+                  <UserAvatarButton />
+                </div>
+              </div>
+            </div>
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );
